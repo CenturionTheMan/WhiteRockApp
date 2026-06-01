@@ -19,16 +19,40 @@ def init_stocks():
 
 def __add_stocks(db: Session):
     stocks_to_add = [
+        ('GC=F', 'Gold'),
+        ('SI=F', 'Silver'),
+        ('HG=F', 'Copper'),
+        ('PL=F', 'Platinum'),
+        ('CL=F', 'WTI Crude Oil'),
+        ('BZ=F', 'Brent Crude'),
+        ('NG=F', 'Natural Gas'),
+        ('ZW=F', 'Wheat'),
+        ('ZC=F', 'Corn'),
+        ('ZS=F', 'Soybeans'),
+        ('AUDUSD=X', 'AUD/USD'),
+        ('EURGBP=X', 'EUR/GBP'),
+        ('EURJPY=X', 'EUR/JPY'),
+        ('EURUSD=X', 'EUR/USD'),
+        ('GBPJPY=X', 'GBP/JPY'),
+        ('GBPUSD=X', 'GBP/USD'),
+        ('USDCAD=X', 'USD/CAD'),
+        ('USDJPY=X', 'USD/JPY'),
+        ('CDR.WA', 'CD Projekt'),
+        ('PKN.WA', 'ORLEN'),
+        ('PKO.WA', 'PKO Bank Polski'),
+        ('KGH.WA', 'KGHM Polska Miedź'),
+        ('PZU.WA', 'PZU'),
+
         ('AAPL', 'Apple Inc.'),
         ('MSFT', 'Microsoft Corporation'),
-        ('GOOGL', 'Alphabet Inc. Class A'),
+        ('NVDA', 'NVIDIA Corporation'),
         ('AMZN', 'Amazon.com Inc.'),
         ('TSLA', 'Tesla Inc.'),
-        ('META', 'Meta Platforms Inc.'),
-        ('NVDA', 'NVIDIA Corporation'),
-        ('NFLX', 'Netflix Inc.'),
-        ('AMD', 'Advanced Micro Devices Inc.'),
-        ('INTC', 'Intel Corporation')]
+
+        ('SPY', 'SPDR S&P 500 ETF Trust')
+    ]
+        
+        
     for sta in stocks_to_add:
         exist = db.query(db_rows.StockRow).filter(db_rows.StockRow.ticker == sta[0]).first()
         if exist:

@@ -96,7 +96,7 @@ const SignalTableCom = ({
 
   return (
     <>
-      <div className={styles.filters}>
+      {/* <div className={styles.filters}>
         <div className={styles.filterBtn}>
           <img src={filterIcon} />
           <span className="text-size4 text-style3">Filter</span>
@@ -105,7 +105,7 @@ const SignalTableCom = ({
           <img src={sortIcon} />
           <span className="text-size4 text-style3">Sort</span>
         </div>
-      </div>
+      </div> */}
       <div className={styles.tableWrapper}>
         <table className={styles.table}>
           <thead>
