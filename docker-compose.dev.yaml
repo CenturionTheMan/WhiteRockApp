@@ -12,6 +12,7 @@ services:
     volumes:
       - ./Backend:/app
       - ./shared:/app/shared
+    environment: IS_DEV=true
 
   scheduler:
     volumes:

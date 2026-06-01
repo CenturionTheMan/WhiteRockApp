@@ -45,10 +45,10 @@ def __fetch_candles(db: Session):
         for index, row in df.iterrows():
             timestamp = index.to_pydatetime()
 
-            open_ = float(row["Open"])
-            high = float(row["High"])
-            low = float(row["Low"])
-            close = float(row["Close"])
+            open_ = round(float(row["Open"]), 2)
+            high = round(float(row["High"]), 2)
+            low = round(float(row["Low"]), 2)
+            close = round(float(row["Close"]), 2)
             volume = float(row["Volume"])
 
             exists = db.query(db_rows.CandleRow).filter(
