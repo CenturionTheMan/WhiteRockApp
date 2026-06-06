@@ -29,8 +29,11 @@ const CalcPriceChangeStr = (prices: number[]) => {
 };
 
 const CalcPriceChange = (prices: number[]) => {
-  const diff = (prices[prices.length - 1] ?? 0) - (prices[0] ?? 0);
-  return diff;
+  const diff =
+    (prices[prices.length - 1] ?? 0) - (prices[prices.length - 2] ?? 0);
+  const change = diff / (prices[prices.length - 1] ?? 1);
+
+  return change;
 };
 
 const GetStyleColor = (val: number) => {
